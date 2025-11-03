@@ -38,16 +38,15 @@ function JobList() {
     setEditingJob(job);
   };
 
+  // handle Delete Job
   const handleDelete = async (jobId) => {
-    if (window.confirm('Are you sure you want to delete this job?')) {
-      try {
-        await deleteJobAPI(jobId);
-        dispatch(deleteJob(jobId));
-        toast.success('Job deleted successfully!');
-      } catch (error) {
-        console.log('Error deleting job:', error);
-        toast.error(error?.response?.data?.message || 'Failed to delete job. Please try again.');
-      }
+    try {
+      await deleteJobAPI(jobId);
+      dispatch(deleteJob(jobId));
+      toast.success('Job deleted successfully!');
+    } catch (error) {
+      console.log('Error deleting job:', error);
+      toast.error(error?.response?.data?.message || 'Failed to delete job. Please try again.');
     }
   };
 

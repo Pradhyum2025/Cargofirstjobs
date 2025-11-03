@@ -87,7 +87,7 @@ function Dashboard() {
           <p className="text-gray-600">Here's what's happening with your job dashboard today.</p>
         </div>
 
-        {/* Stats Cards */}
+        {/* ------ Stats Cards by ------ */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-8">
           {stats.map((stat, index) => (
             <Card
